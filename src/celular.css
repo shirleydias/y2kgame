@@ -23,11 +23,12 @@ body{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) en
 
 /* ---------- abertura e título ---------- */
 .cel .pbar,.cel .bootline{width:min(460px,86%)}.cel .boot .dim{padding:0 16px;text-align:center}.empe .boot .logo{zoom:.66}.deitado .boot{gap:10px}.deitado .boot .logo{zoom:.62;margin-bottom:14px}
-.empe .tpanel{left:0;right:0;top:3%;width:auto}.empe .tpanel .logo{zoom:.7}.empe .slogan{font-size:27px;margin-top:14px}.empe .sub{font-size:16px}.empe .menu{width:300px;margin-top:14px;gap:10px}.empe .copy{margin-top:12px}
-.empe .girls{left:50%;bottom:6px;transform:translateX(-50%) scale(.52);transform-origin:50% 100%}
+/* em pé: logotipo no alto, botões no meio do espaço livre e o aviso logo acima das meninas (--g é o tamanho delas) */
+.empe{--g:.52}.empe .tpanel{left:0;right:0;top:3%;bottom:calc(520px*var(--g) + 18px);width:auto}.empe .slogan+.sub{margin-bottom:auto}.empe .tpanel .logo{zoom:.7}.empe .slogan{font-size:27px;margin-top:14px}.empe .sub{font-size:16px}.empe .menu{width:300px;margin:auto 0;gap:14px}.empe .copy{margin:0}
+.empe .girls{left:50%;bottom:6px;transform:translateX(-50%) scale(var(--g));transform-origin:50% 100%}
 .deitado .tpanel{right:8px;top:0;bottom:0;width:380px;justify-content:center}.deitado .tpanel .logo{zoom:.58}.deitado .slogan{font-size:23px;margin-top:8px}.deitado .sub{display:none}.deitado .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:330px;margin-top:10px}.deitado .menu .btn{font-size:18px}.deitado .menu .btn:first-child,.deitado .menu .btn.small{grid-column:1/-1;justify-self:stretch}.deitado .menu .btn:nth-child(2):nth-last-child(-n+2){grid-column:1/-1;justify-self:stretch}.deitado .copy{margin-top:10px}
 .deitado .girls{left:0;bottom:4px;transform:scale(.7);transform-origin:0 100%}
-@container palco (max-height:770px){.empe .sub{display:none}.empe .girls{transform:translateX(-50%) scale(.44)}}
+@container palco (max-height:770px){.empe .sub{display:none}.empe .tpanel,.empe .girls{--g:.46}}
 @container palco (max-width:930px){.deitado .girls{transform:scale(.58)}.deitado .tpanel{width:330px}.deitado .tpanel .logo{zoom:.54}.deitado .menu{width:310px}}
 
 /* ---------- escolha da personagem ---------- */
