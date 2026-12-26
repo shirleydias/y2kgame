@@ -1,0 +1,42 @@
+// PERSONAGENS. Coordenadas em "meia escala" (pixel da sprite / 2).
+// neck/chin: encaixe no corpo. body: polígono que separa corpo e cabelo na sprite original.
+// orelhas, joias e sobrancelhas: retângulos [x0, y0, x1, y1] do que aparece na sprite e não é cabelo. franja: mecha que passa sobre a testa. cacho: retângulo que é sempre cabelo, mesmo encostado no rosto.
+// Para adicionar uma personagem: ver docs/ARCHITECTURE.md.
+export const CHARACTERS = [
+  { id: 'cacau', name: 'Cacau', style: 'y2k', pers: 'Ensolarada e festeira', color: '#ffc21a', desc: 'Dá risada de tudo, conhece todo mundo no shopping e nunca sai de casa sem um brinco de flor.',
+    neck: 136, chin: 77, eyes: [[123, 53], [147, 49]], mouth: [138, 66], ears: [[111, 67], [156, 58]], top: [127, 8], hair: 'cachos', hairLen: 146, hairW: 38,
+    orelhas: [[104, 56, 113, 68]], joias: [[105, 64, 116, 75]], franja: [[140, 24], [150, 26], [159, 40], [158, 47], [150, 41], [145, 34]],
+    body: [[77, 83], [79, 70], [87, 64], [99, 67], [108, 79], [109, 86], [118, 82], [128, 80], [129, 77], [143, 77], [144, 80], [154, 85], [161, 104], [160, 108], [163, 120], [172, 142], [191, 150], [188, 158], [170, 162], [97, 162], [109, 128], [112, 120], [106, 125], [95, 121], [89, 98]],
+    starter: ['camiseta-margarida', 'jeans-boca-de-sino', 'tenis-solar'] },
+  { id: 'carol', name: 'Carol', style: 'preppy', pers: 'Romântica e estudiosa', color: '#f27ab8', desc: 'Lê a revista do mês de trás para a frente e tem um caderno só para combinar cores.',
+    neck: 127, chin: 82, eyes: [[114, 57], [141, 57]], mouth: [129, 73], ears: [[103, 63], [154, 63]], top: [128, 8], hair: 'ondas', hairLen: 150, hairW: 44,
+    sobrancelhas: [[110.5, 43, 124, 49], [134, 43, 149, 49]],
+    body: [[96, 109], [98, 92], [106, 86], [118, 85], [119, 81], [136, 81], [137, 84], [152, 88], [158, 105], [158, 114], [151, 117], [146, 128], [149, 136], [161, 162], [89, 162], [107, 133], [100, 109]],
+    starter: ['baby-tee-branca', 'saia-xadrez-rosa', 'tenis-chiclete'] },
+  { id: 'dani', name: 'Dani', style: 'barbiecore', pers: 'Confiante e engraçada', color: '#6aa8e8', desc: 'Transforma o corredor da escola em passarela e sempre tem uma ideia de look de última hora.',
+    neck: 131, chin: 79, eyes: [[118, 56], [142, 51]], mouth: [133, 68], ears: [[107, 67], [150, 65]], top: [126, 8], hair: 'cachos', hairLen: 150, hairW: 42,
+    orelhas: [[98, 57, 111, 73], [150, 51, 153.5, 60]], joias: [[104, 66, 112, 91], [147, 65, 154, 85]],
+    sobrancelhas: [[106.5, 42, 124, 51]], cacho: [[154, 42, 162, 64]],
+    body: [[122, 78], [121, 83], [105, 88], [86, 108], [86, 114], [104, 137], [99, 143], [92, 162], [165, 162], [155, 140], [177, 117], [176, 111], [153, 86], [142, 83], [141, 78]],
+    starter: ['regata-basica', 'saia-jeans', 'tenis-plataforma-branco'] },
+  { id: 'deb', name: 'Deb', style: 'mcbling', pers: 'Elegante e determinada', color: '#d9a441', desc: 'Adora dourado, chega sempre cinco minutos adiantada e acredita que um bom cinto resolve tudo.',
+    neck: 149, chin: 81, eyes: [[129, 57], [155, 54]], mouth: [144, 71], ears: [[121, 67], [165, 65]], top: [141, 9], hair: 'liso', hairLen: 150, hairW: 37,
+    body: [[140, 80], [139, 84], [128, 81], [115, 86], [102, 91], [91, 104], [91, 112], [116, 140], [112, 162], [182, 162], [176, 140], [177, 108], [178, 100], [170, 87], [158, 85], [157, 80]],
+    starter: ['blusa-croche', 'calca-veludo-caramelo', 'sapatilha-creme'] },
+  { id: 'gabi', name: 'Gabi', style: 'y2k', pers: 'Criativa e sonhadora', color: '#a56be0', desc: 'Coleciona borboletas, customiza as próprias calças e grava CDs de presente para as amigas.',
+    neck: 132, chin: 80, eyes: [[115, 56], [140, 53]], mouth: [129, 69], ears: [[106, 66], [152, 63]], top: [127, 8], hair: 'ondas', hairLen: 98, hairW: 40,
+    orelhas: [[101, 57, 107, 67], [148, 50, 158, 65]], joias: [[101, 64, 111, 79], [147, 61, 158, 77]],
+    body: [[125, 80], [122, 83], [110, 83], [100, 91], [95, 98], [87, 118], [87, 126], [100, 142], [89, 162], [182, 162], [181, 118], [168, 111], [163, 95], [158, 84], [155, 81], [145, 81], [141, 83], [140, 80]],
+    starter: ['blusa-ombro-lilas', 'jeans-largo', 'tenis-plataforma-branco'] },
+  { id: 'maisa', name: 'Maisa', style: 'kawaii', pers: 'Espontânea e carinhosa', color: '#5fd0c5', desc: 'Faz pose em qualquer foto, manda chamar atenção no Messenger e guarda todos os ingressos de cinema.',
+    neck: 125, chin: 78, eyes: [[119, 51], [144, 56]], mouth: [130, 68], ears: [[106, 62], [149, 66]], top: [131, 8], hair: 'cachos', hairLen: 142, hairW: 37,
+    orelhas: [[100, 46, 109, 61], [150, 55, 157, 67]], joias: [[101, 58, 112, 73], [145, 64, 154.5, 76.5]],
+    body: [[80, 80], [83, 64], [90, 61], [102, 63], [104, 79], [118, 80], [118, 77], [133, 77], [134, 80], [146, 81], [154, 90], [173, 140], [191, 146], [190, 153], [165, 159], [161, 155], [161, 162], [96, 162], [97, 148], [108, 126], [106, 108], [100, 120], [91, 121], [83, 112]],
+    starter: ['top-frente-unica-agua', 'saia-jeans', 'tenis-azul'] },
+  { id: 'shirley', name: 'Shirley', style: 'street', pers: 'Misteriosa e estilosa', color: '#ff7eb6', desc: 'Fala pouco, observa tudo e monta looks que a escola inteira copia na semana seguinte.',
+    neck: 131, chin: 79, eyes: [[108, 57], [133, 52]], mouth: [123, 70], ears: [[100, 64], [147, 62]], top: [121, 10], hair: 'liso', hairLen: 150, hairW: 37,
+    orelhas: [[143, 51, 153, 66]], joias: [[144, 60, 152, 71]],
+    body: [[124, 79], [118, 83], [106, 83], [97, 100], [91, 115], [94, 123], [107, 125], [106, 130], [100, 137], [94, 150], [89, 162], [166, 162], [156, 150], [147, 137], [144, 130], [143, 125], [153, 112], [156, 100], [154, 87], [143, 83], [138, 79]],
+    starter: ['manga-longa-rosa', 'jeans-cargo', 'tenis-chiclete'] },
+];
+export const charById = id => CHARACTERS.find(c => c.id === id) || CHARACTERS[0];

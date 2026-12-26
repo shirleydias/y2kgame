@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#cdb6ea"><script type="module">
+import { CHARACTERS } from './src/data/characters.js'; import { loadCharacterImage } from './src/render/head.js'; import { renderDoll, renderItem } from './src/render/doll.js'; import { CLOTHES, byId } from './src/data/clothing.js';
+await Promise.all(CHARACTERS.map(c => loadCharacterImage(c)));
+const show = (c, w) => { c.style.width = w + 'px'; document.body.append(c); };
+window.go = { chars(o = {}) { document.body.innerHTML = ''; for (const c of CHARACTERS) show(renderDoll({ char: c.id, items: (o.items || c.starter).map(i => byId.get(i)), pose: o.pose, look: o.look }), o.w || 460); },
+ looks(list, w = 460) { document.body.innerHTML = ''; for (const [ch, items, pose, look] of list) show(renderDoll({ char: ch, items: items.map(i => { if (!byId.get(i)) throw Error(i); return byId.get(i); }), pose, look }), w); },
+ items() { document.body.innerHTML = ''; for (const i of CLOTHES) show(renderItem(i, 128), 116); return CLOTHES.length; } };
+window.ready = 1;
+</script>
+<script type="module">
+import { scene, furniture } from './src/render/scenes.js'; import { FURNITURE } from './src/data/world.js'; import '@fontsource/lilita-one/index.css';
+window.scenes = async l => { await document.fonts.load('20px "Lilita One"'); document.body.innerHTML = ''; for (const n of l) { const c = scene(n); c.style.cssText = 'width:900px;margin:4px;image-rendering:pixelated'; document.body.append(c); } };
+window.furn = () => { document.body.innerHTML = ''; for (const f of FURNITURE) { const c = furniture(f); c.style.cssText = `width:${c.width * 3}px;margin:6px;image-rendering:pixelated`; document.body.append(c); } };
+</script>
