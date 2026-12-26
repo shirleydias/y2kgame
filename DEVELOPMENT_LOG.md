@@ -9,6 +9,8 @@
 - **Modo livre separado.** Usa um look próprio e não paga nem gasta moedas.
 - **Efeitos e músicas calculados.** Os sons curtos e as trilhas são sintetizados com a Web Audio API. Um arquivo próprio pode substituir qualquer um deles pelo `manifest.json`.
 
+- **Celular sem outra versão do jogo.** O mesmo código serve para tudo. Em tela pequena, o palco deixa de ser fixo em 1280x720, assume o formato do aparelho e `src/celular.css` rearruma as janelas. O computador continua como era.
+
 ## Problemas encontrados e corrigidos
 
 | Problema | Correção |
@@ -32,6 +34,9 @@
 | Cacau aparecia de olhos fechados | Olhos abertos na cópia do jogo, com a forma dos olhos da Dani e íris castanha |
 | Carol estava sempre de óculos | Armação removida da cópia do jogo; os óculos do guarda-roupa servem nela |
 | Trocar a cor no Salão demorava | As cores das mechas são calculadas uma vez só; montar uma cabeça ficou cerca de 2 vezes mais rápido |
+| No celular em pé, metade da tela inicial ficava fora e o botão "Continuar" não respondia | O palco acompanha o formato da tela |
+| No celular, a lista de roupas não rolava com o dedo | Deslizar na vertical rola; puxar para o lado leva a peça |
+| A etiqueta invisível do refrigerante cobria a cabine de fotos no shopping | A etiqueta não recebe mais cliques |
 
 ## Mudança para 2005 e novos minijogos
 
@@ -44,13 +49,13 @@
 - Um contorno fino ao lado dos olhos da Carol mantém o tom avermelhado ao tingir.
 - Os brincos desenhados nas sprites não saem.
 - Nos penteados soltos, um pontilhado leve marca onde a mecha nova encontra o cabelo original.
-- O palco é de 1280x720 e encolhe para caber. Em celular na vertical os textos ficam pequenos.
+- Em celulares de 320 px de largura, as legendas menores ficam com cerca de 10 px.
+- No celular em pé, o quarto não cabe inteiro na tela: é preciso deslizar o piso.
 - O progresso fica em um navegador só; use exportar/importar para levar a outro.
 - Amigas, comentários e rivais são simulados. Não há rede.
 
 ## Ideias futuras
 
-- Versão para celular com botões maiores.
 - Mais poses e uma segunda expressão por personagem.
 - Editor de estampas.
 - Eventos de datas especiais, como Dia das Bruxas e Natal.

@@ -93,8 +93,8 @@ A harmonia compara todas as peças duas a duas, com dois `for` em que o segundo 
 
 ### Plano cartesiano
 
-- `stageXY` converte a posição do mouse na tela em posição no palco de 1280x720.
-- No quarto, dividir a posição por 48 e arredondar encontra a coluna e a linha.
+- `stageXY` converte a posição do mouse ou do dedo na tela em posição no palco.
+- No quarto, dividir a posição pelo tamanho da célula (48 no computador, 32 no celular) e arredondar encontra a coluna e a linha.
 - Em `Bolhas.js`, `cos` e `sin` transformam o ângulo da mira em passos na horizontal e na vertical. Ao bater na parede, o passo horizontal troca de sinal.
 - A distância entre dois pontos, `raiz((x2-x1)² + (y2-y1)²)`, diz qual adesivo da foto foi clicado.
 

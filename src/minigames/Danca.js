@@ -26,6 +26,6 @@ export function danca(root, api) {
       if (!acabou && feitas === notas.length && t > notas.at(-1).t + .8) { acabou = true; const nivel = FAIXAS.indexOf(f); api.end({ venceu: pct >= 65, pontos: pct, premio: pct * (.8 + nivel * .3) + (melhor >= notas.length ? 40 : 0), texto: `${pct}% de precisão e combo máximo de ${melhor}. ${pct >= 90 ? 'A pista parou para ver!' : pct >= 65 ? 'Arrasou!' : 'A meta é 65%.'}` }); }
     })];
   };
-  clear(root, h('div.gpre', h('h3', 'Escolha a música'), h('div.row.center', FAIXAS.map((f, i) => h('button.gfaixa', { type: 'button', style: { '--k': COR[i] }, onclick: () => comecar(f) }, h('span.cd'), h('b', f.nome), h('small', `${f.nivel} · ${f.bpm} BPM`)))), h('p', 'Aperte a seta do teclado quando a seta colorida chegar ao topo.')));
+  clear(root, h('div.gpre', h('h3', 'Escolha a música'), h('div.row.center', FAIXAS.map((f, i) => h('button.gfaixa', { type: 'button', style: { '--k': COR[i] }, onclick: () => comecar(f) }, h('span.cd'), h('b', f.nome), h('small', `${f.nivel} · ${f.bpm} BPM`)))), h('p', 'Aperte a seta, no teclado ou na tela, quando a seta colorida chegar ao topo.')));
   return () => { parar.forEach(f => f()); audio.trilhaDoJogo(); };
 }

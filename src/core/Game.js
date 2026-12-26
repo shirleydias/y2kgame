@@ -8,7 +8,7 @@ import { LEVELS, LEVEL_PERKS } from '../data/world.js';
 export const stage = () => document.getElementById('stage');
 const subs = new Set(); let timer, dirty = false;
 export const G = {
-  s: null, scale: 1,
+  s: null, scale: 1, compacto: false,
   on(f) { subs.add(f); return () => subs.delete(f); },
   /** Chame após mudar o estado: salva, confere conquistas e avisa as telas abertas. */
   change(tag) { if (!G.s) return; for (const a of checkAchievements(G.s)) { toast(`Conquista: ${a.nome}! +${a.premio} moedas`, a.icone, a.cor); audio.sfx('conquista'); } dirty = true; clearTimeout(timer); timer = setTimeout(G.flush, 250); for (const f of [...subs]) f(tag); },
@@ -31,8 +31,23 @@ export function modal({ title, body, ok = 'OK', cancel, icon = 'heart', cls = ''
 }
 export const ask = (title, text, ok, cancel = 'Cancelar') => modal({ title, body: h('p', text), ok, cancel });
 
-/** Mantém a proporção 1280x720 em qualquer tela. */
-export function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); G.scale = k; Object.assign(stage().style, { transform: `translate(-50%,-50%) scale(${k})` }); }
+let larg = 0;
+/**
+ * Ajusta o palco à tela. No computador ele tem 1280x720 e só muda de escala.
+ * No celular isso deixaria tudo minúsculo: o palco assume o formato da tela (em pé ou deitado) e src/celular.css rearruma as janelas.
+ */
+export function fit() {
+  const e = stage(), w = document.body.clientWidth, a = document.body.clientHeight, pc = Math.min(w / 1280, a / 720), compacto = pc < (matchMedia('(pointer: coarse)').matches ? 1 : .62), emPe = a > w, campo = document.activeElement;
+  if (compacto && w === larg && campo?.matches('input:not([type=range]):not([type=checkbox]),textarea')) { // só o teclado do celular abriu: mantém o tamanho e deixa o campo à vista
+    const r = campo.getBoundingClientRect(), p = e.getBoundingClientRect(), topo = Math.min(0, Math.max(a - p.height, p.top + a / 2 - r.top - r.height / 2)); e.style.marginTop = topo - (a - p.height) / 2 + 'px'; return;
+  }
+  larg = w; e.style.marginTop = ''; const k = !compacto ? pc : emPe ? Math.min(w / 420, a / 720) : Math.min(a / 400, w / 800), mudou = compacto !== G.compacto; G.scale = k; G.compacto = compacto;
+  e.classList.toggle('cel', compacto); e.classList.toggle('empe', compacto && emPe); e.classList.toggle('deitado', compacto && !emPe);
+  Object.assign(e.style, { width: compacto ? w / k + 'px' : '', height: compacto ? a / k + 'px' : '', transform: `translate(-50%,-50%) scale(${k})` });
+  if (mudou && G.s) for (const f of [...subs]) f('tela');
+}
+/** O iPhone não deixa páginas ocuparem a tela cheia: nele o botão não aparece. */
+export const temTelaCheia = () => !!document.fullscreenEnabled;
 export function toggleFullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => toast('Tela cheia não disponível neste navegador.')); }
 /** Converte um evento de ponteiro para coordenadas do palco (desfaz a escala). */
 export const stageXY = e => { const r = stage().getBoundingClientRect(); return [(e.clientX - r.left) / G.scale, (e.clientY - r.top) / G.scale]; };

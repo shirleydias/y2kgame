@@ -6,7 +6,7 @@ JavaScript puro (módulos ES), Canvas 2D e CSS, sem framework. O Vite só serve 
 
 | Pasta | Responsabilidade |
 |---|---|
-| `src/core` | Estado do jogo, criação de elementos, palco de 1280x720, avisos e caixas de diálogo |
+| `src/core` | Estado do jogo, criação de elementos, palco (1280x720 no computador), avisos e caixas de diálogo |
 | `src/data` | Dados sem lógica: personagens, roupas, estilos, desafios, lojas, móveis, mensagens |
 | `src/fashion` | Transforma uma linha do catálogo em uma peça completa |
 | `src/systems` | Regras: economia, nota, desafios, progressão, conquistas, mensagens, salvamento, áudio |
@@ -25,6 +25,15 @@ As regras em `systems` não mexem na tela. Por isso podem ser testadas no Node, 
 4. As janelas se redesenham.
 
 O estado fica no `localStorage` (chave `fashion.exe/save`). As fotos ficam no IndexedDB, que aceita arquivos maiores.
+
+## Computador e celular
+
+`fit()`, em `src/core/Game.js`, decide o formato do palco sempre que a tela muda:
+
+- **Computador:** palco de 1280x720, que só aumenta ou diminui.
+- **Celular e tablet:** o palco ganha a classe `.cel`, mais `.empe` ou `.deitado`, e preenche a tela. Em pé ele tem pelo menos 420 px de largura; deitado, pelo menos 400 px de altura.
+
+O visual do computador está em `src/style.css` e os ajustes de tela pequena, em `src/celular.css`. Ao criar uma janela, confira os três formatos. `G.compacto` diz ao código se o palco está no modo celular. Os textos `.so-mouse` e `.so-toque` aparecem conforme o aparelho.
 
 ## Como a personagem é desenhada
 

@@ -1,6 +1,6 @@
 // INICIALIZAÇÃO, TÍTULO E SELEÇÃO DE PERSONAGEM.
 import { h, btn, bmp, doll, face, clear } from '../core/dom.js';
-import { G, show, ask, toast, toggleFullscreen } from '../core/Game.js';
+import { G, show, ask, toast, toggleFullscreen, temTelaCheia } from '../core/Game.js';
 import { logo } from '../ui/Logo.js'; import { sceneView } from '../ui/SceneView.js';
 import { CHARACTERS } from '../data/characters.js'; import { STYLES } from '../data/styles.js'; import { CLOTHES, byId } from '../data/clothing.js';
 import { loadCharacterImage } from '../render/head.js'; import { renderItem } from '../render/doll.js'; import { scene } from '../render/scenes.js';
@@ -10,7 +10,7 @@ const pause = () => new Promise(r => { const t = setTimeout(r, 30); requestAnima
 /** Tela de boot: a barra representa tarefas realmente concluídas. */
 export async function boot() {
   const bar = h('div.fill'), msg = h('p.vt', 'Pink BIOS v2.005'), pct = h('span.vt', '0%');
-  let skip = false; const el = show(h('div.boot', logo('small'), h('div.pbar', { role: 'progressbar' }, bar), h('div.bootline', msg, pct), h('p.vt.dim', 'Clique ou pressione qualquer tecla para pular a animação')));
+  let skip = false; const el = show(h('div.boot', logo('small'), h('div.pbar', { role: 'progressbar' }, bar), h('div.bootline', msg, pct), h('p.vt.dim', 'Toque ou aperte qualquer tecla para pular a animação')));
   for (let i = 0; i < 18; i++) el.append(h('i.tw', { style: { left: (i * 71) % 100 + '%', top: (i * 37) % 100 + '%', animationDelay: i * .23 + 's' } }, bmp('star4', '#ffd6ec', 18, '#fff', null)));
   const sk = () => { skip = true; }; addEventListener('keydown', sk); el.addEventListener('pointerdown', sk);
   const jobs = [['Ligando o Pink OS 2005...', () => Promise.race([Promise.all(['24px "Lilita One"', '600 16px "Baloo 2"', '800 16px "Baloo 2"', '20px VT323'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3000))])], ['Conectando ao Fashion Messenger...', () => audio.init()], ...CHARACTERS.map(c => [`Chamando ${c.name}...`, () => loadCharacterImage(c)]), ...Array.from({ length: 12 }, (_, i) => [['Carregando seu guarda-roupa...', 'Organizando os acessórios...', 'Aplicando glitter...'][i % 3], () => { const n = Math.ceil(CLOTHES.length / 12); CLOTHES.slice(i * n, i * n + n).forEach(x => renderItem(x, 96)); }]), ['Regando as flores do papel de parede...', () => scene('desktop')], ['Preparando seu desfile...', () => scene('pink')], ['Bem-vinda a 2005!', () => {}]];
@@ -25,7 +25,7 @@ export function title() {
   const girls = h('div.girls', FOTO.map(([c, pose, x, y, t]) => { const d = doll({ char: c, items: CHARACTERS.find(p => p.id === c).starter.map(k => byId.get(k)), pose }, t); d.style.left = x - t / 2 + 'px'; d.style.bottom = y + 'px'; return d; }));
   show(h('div.title', sv.el, girls, h('div.tpanel', logo(), h('p.slogan', 'Dress Your World'), h('p.sub', 'Your style. Your rules. Your era.'), h('div.menu', old && btn(`Continuar como ${old.nome}`, go(() => { G.s = old; desktop(); }), 'pink'),
     btn('Novo jogo', async () => { if (old && !await ask('Começar de novo?', `O progresso de ${old.nome} será substituído quando você confirmar a nova personagem.`, 'Começar de novo')) return; go(() => select('historia'))(); }, old ? '' : 'pink'),
-    btn('Modo livre', go(() => { if (old) { G.s = old; old.modo = 'livre'; desktop(); } else select('livre'); }), 'aqua'), btn('Tela cheia', toggleFullscreen, 'small')), h('p.copy', '(c) 2005 Pink Pixel Software. Jogo fictício, para um jogador, 100% offline.'))));
+    btn('Modo livre', go(() => { if (old) { G.s = old; old.modo = 'livre'; desktop(); } else select('livre'); }), 'aqua'), temTelaCheia() && btn('Tela cheia', toggleFullscreen, 'small')), h('p.copy', '(c) 2005 Pink Pixel Software. Jogo fictício, para um jogador, 100% offline.'))));
   if (old) audio.setVolumes(old.config.musica, old.config.efeitos);
   audio.play('menu');
 }

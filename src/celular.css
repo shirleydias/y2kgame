@@ -1,0 +1,146 @@
+/* CELULAR E TOQUE.
+   fit(), em src/core/Game.js, põe no palco a classe .cel e também .empe (em pé) ou .deitado.
+   Em pé o palco tem cerca de 420 px de largura; deitado, cerca de 400 px de altura. As janelas ocupam a tela toda.
+   Tudo o que está fora de .cel vale também para o computador. */
+html{overscroll-behavior:none;touch-action:manipulation}
+/* a página fica presa à tela e respeita o recorte da câmera */
+body{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);height:auto;background:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* o dedo rola a lista para cima e para baixo; arrastar para o lado leva a peça */
+.card{touch-action:pan-y}.prod{touch-action:auto}
+.so-toque,.so-empe,.voltar,.extras{display:none}.empe .so-empe{display:inline}
+@media (pointer:coarse){.so-toque{display:block}.so-mouse{display:none}}
+@media (hover:none){.card:hover,.mgcard:hover,.fcard:hover,.gcarro:hover,.chcard:hover:not(:disabled),.stcard:hover:not(:disabled),.dicon:hover .dimg{transform:none}.dicon:hover{background:none}}
+.cenario{position:absolute;left:0;top:0;width:1056px;height:594px}.hots{width:auto}
+.vista{min-width:0;overflow:hidden}.room{--cel:48px}.wall{height:calc(var(--cel)*5)}.floor{inset:calc(var(--cel)*5 + 2px) 0 0}
+
+/* ---------- base ---------- */
+.cel{font-size:16px;container:palco/size}
+.cel .scene{width:100%!important;height:100%!important}.cel .scn{inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
+.cel .btn{min-height:44px;padding:6px 16px}.cel .btn.small{min-height:42px;padding:4px 12px;font-size:15px}.cel .btn.big{padding:6px 22px}
+.cel .field,.cel select{min-height:42px;font-size:16px}.cel .pad{padding:12px}.cel .lead{font-size:16px}.cel small,.cel .tag,.cel .rar,.cel .have,.cel .fcard b{font-size:13px}.cel .ctag{display:inline-block;white-space:nowrap}
+.cel .tabs{overflow-x:auto;padding:6px 8px 0;scrollbar-width:none}.cel .tabs button{flex:1 0 auto;min-height:42px;padding:4px 12px;white-space:nowrap}
+.cel .swb{width:38px;height:38px}.cel .stk{padding:7px}.cel input[type=color]{width:52px;height:38px}.cel .set input[type=range],.cel .lbl input[type=range]{width:180px;height:34px}.cel .set{min-height:44px}
+
+/* ---------- abertura e título ---------- */
+.cel .pbar,.cel .bootline{width:min(460px,86%)}.cel .boot .dim{padding:0 16px;text-align:center}.empe .boot .logo{zoom:.66}.deitado .boot{gap:10px}.deitado .boot .logo{zoom:.62;margin-bottom:14px}
+.empe .tpanel{left:0;right:0;top:3%;width:auto}.empe .tpanel .logo{zoom:.7}.empe .slogan{font-size:27px;margin-top:14px}.empe .sub{font-size:16px}.empe .menu{width:300px;margin-top:14px;gap:10px}.empe .copy{margin-top:12px}
+.empe .girls{left:50%;bottom:6px;transform:translateX(-50%) scale(.52);transform-origin:50% 100%}
+.deitado .tpanel{right:8px;top:0;bottom:0;width:380px;justify-content:center}.deitado .tpanel .logo{zoom:.58}.deitado .slogan{font-size:23px;margin-top:8px}.deitado .sub{display:none}.deitado .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:330px;margin-top:10px}.deitado .menu .btn{font-size:18px}.deitado .menu .btn:first-child,.deitado .menu .btn.small{grid-column:1/-1;justify-self:stretch}.deitado .menu .btn:nth-child(2):nth-last-child(-n+2){grid-column:1/-1;justify-self:stretch}.deitado .copy{margin-top:10px}
+.deitado .girls{left:0;bottom:4px;transform:scale(.7);transform-origin:0 100%}
+@container palco (max-height:770px){.empe .sub{display:none}.empe .girls{transform:translateX(-50%) scale(.44)}}
+@container palco (max-width:930px){.deitado .girls{transform:scale(.58)}.deitado .tpanel{width:330px}.deitado .tpanel .logo{zoom:.54}.deitado .menu{width:310px}}
+
+/* ---------- escolha da personagem ---------- */
+.cel .magpage{inset:8px}.cel .mhead h1{font-size:26px;margin-bottom:6px}.cel .mright h2{font-size:32px}.cel .quote{font-size:15px;margin:0}.cel .mright dl{font-size:15px;gap:1px 12px;margin:0}.cel .mright .lbl{margin:0}
+.cel .fcard{border-radius:10px;border-width:2px}.cel .fcard .face{width:100%!important;height:auto!important}.cel .fcard b{letter-spacing:-.02em}
+.cel .mdoll .doll{width:auto!important;height:calc(100% - 50px)!important;aspect-ratio:1;margin-bottom:50px}.cel .swap{bottom:6px}
+.empe .magpage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr) auto;overflow-y:auto}.empe .mleft{padding:10px 10px 8px}.empe .faces{grid-template-columns:repeat(7,1fr);gap:5px}.empe .mright{padding:10px 14px 12px;gap:7px}
+.deitado .magpage{grid-template-columns:300px 1fr 300px}.deitado .mleft{padding:10px 8px 8px 14px;overflow-y:auto}.deitado .faces{grid-template-columns:repeat(4,1fr);gap:7px}.deitado .mright{padding:10px 14px;gap:7px;overflow-y:auto}
+@container palco (max-width:930px){.deitado .magpage{grid-template-columns:250px 1fr 270px}}
+
+/* ---------- área de trabalho ---------- */
+.cel .osname,.cel .tasks>*{display:none}
+.cel .dicon{padding:5px 0;justify-content:flex-start}.cel .dimg{width:62px;height:62px;border-radius:18px}.cel .dimg>*{max-width:46px;max-height:46px}.cel .dlabel{font-size:14px}
+.empe .dgrid{left:4px;right:4px;top:8px;grid-template-columns:repeat(4,1fr);gap:4px 0}
+.cel .gadget{pointer-events:none}.cel .gadget>*{pointer-events:auto}.cel .gdoll{width:190px;height:100%}.cel .gdoll .doll{width:auto!important;height:100%!important;aspect-ratio:1;position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+.empe .gadget{left:0;right:0;top:auto;bottom:50px;width:auto;height:calc(100% - 500px)}.empe .gdoll{right:14px}.empe .gcard{left:12px;top:auto;bottom:14px;width:186px}.cel .gcard b{font-size:23px}.cel .gcard p{line-height:1.2}
+.deitado .dgrid{left:6px;top:6px;grid-template-columns:repeat(7,84px);gap:2px 0}.deitado .gadget{inset:0 0 48px;width:auto;height:auto}.deitado .gdoll{right:50px}.deitado .gcard{left:14px;top:auto;bottom:8px;width:440px;padding:7px 14px;display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center}.deitado .gcard>.btn{grid-column:2;grid-row:1/4}.deitado .gcard p{margin:0}
+@container palco (max-width:930px){.deitado .dgrid{grid-template-columns:repeat(7,72px)}.deitado .gdoll{right:10px}.deitado .gcard{width:400px}}
+.cel .taskbar{height:48px}.cel .start{height:48px;font-size:21px;padding:0 20px 2px 12px}.cel .tray{height:48px;gap:10px;padding:0 10px}.cel .trayb{flex:none;min-width:38px;min-height:46px;justify-content:center}.empe .tray>[aria-label=Volume],.empe .xpb{display:none}
+.cel .layer{inset:0 0 48px}.cel .startmenu{bottom:48px;width:min(340px,100%);max-height:calc(100% - 52px);overflow-y:auto}.cel .slist button{min-height:44px}.deitado .startmenu{width:540px}.deitado .slist{grid-template-columns:repeat(3,1fr)}
+/* deitado sobra pouca altura: com uma janela aberta, ela cobre também a barra de tarefas */
+.deitado .desk:has(.layer .win:not(.min)) .layer{inset:0;z-index:950}
+
+/* ---------- janelas, diálogos e avisos ---------- */
+.cel .layer .win{left:0!important;top:0!important;width:100%!important;height:100%!important;padding:0;border-radius:0;box-shadow:none}
+.cel .layer .bar{height:42px;border-radius:0;padding:0 4px 0 11px;touch-action:auto}.deitado .layer .bar{height:40px}
+.cel .layer .wb{display:none}.cel .layer .wb.x{display:grid;width:52px;height:38px}
+.cel .layer .wbody{border:0;border-radius:0;container:janela/size}
+.cel .dialog,.cel .dialog.wide,.cel .dialog.xl{width:min(440px,calc(100% - 20px));max-height:calc(100% - 16px)}.cel .dialog.wide{width:min(640px,calc(100% - 20px))}.cel .dialog.xl{width:min(960px,calc(100% - 20px))}.cel .dbody{max-height:none;min-height:0;padding:14px;font-size:16px}.cel .story{font-size:16px}
+.cel .looks,.cel .fpick{max-height:none}.empe .ending{flex-direction:column;align-items:center}.cel .ending .doll{width:200px!important;height:200px!important;margin:0}
+.cel .toasts{left:0;right:54px;top:0;bottom:auto;align-items:stretch}.cel .toast{height:42px;max-width:none;padding:2px 12px;border-radius:0 0 14px 0;white-space:normal;font-size:14px;line-height:1.1}
+.cel .fullview .doll{width:min(100cqw,96cqh)!important;height:min(100cqw,96cqh)!important}
+
+/* ---------- closet e provador ---------- */
+.empe .closet{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,41%) minmax(0,1fr)}.deitado .closet{grid-template-columns:340px minmax(0,1fr)}
+.cel .closet .dhold{inset:0 0 46px;width:auto;height:auto}.cel .closet .dhold .doll{position:absolute;left:50%;bottom:0;translate:-50% 0;width:auto!important;height:min(100%,520px)!important;aspect-ratio:1;margin:0}.deitado .closet:has(.briefbox) .dhold .doll{height:min(100%,400px)!important}.cel .closet:has(.briefbox) .dhold{left:110px}
+.cel .closet .worn{right:2px;top:2px;grid-template-columns:repeat(2,44px);gap:5px;padding:5px;max-height:calc(100% - 48px);overflow-y:auto;scrollbar-width:none}.cel .chip{width:44px;height:44px}.cel .chip .px{width:36px!important;height:36px!important}.cel .closet:has(.briefbox) .worn{grid-template-columns:44px}
+.cel .briefbox{left:4px;top:4px;width:158px;max-height:calc(100% - 54px);overflow-y:auto;padding:6px 8px;font-size:13px}.cel .timer:not(:empty){font-size:28px}
+.cel .dtools{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 6px;background:#fff5fbee;scrollbar-width:none}.cel .dtools>*{flex:none}.cel .dtools .btn{min-height:40px;padding:2px 12px;font-size:14px}.cel .dtools select{min-height:40px;font-size:16px;order:-1}
+.empe .cright{border-left:0;border-top:3px solid var(--pk2)}
+.cel .ctabs{flex:none;flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;scrollbar-width:none}.cel .ctabs button{flex:none;min-height:40px;padding:1px 13px;border-radius:18px;font-size:15px}
+.cel .filters{flex:none;overflow-x:auto;padding:0 8px 6px;scrollbar-width:none}.cel .filters>*{flex:none}.cel .filters .field,.cel .filters select{width:138px;max-width:none;min-height:38px}
+.cel .cgrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:138px;gap:7px;padding:6px 8px 10px}
+.cel .cinfo{height:auto;padding:4px 10px}.cel .cinfo p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cel .attrs,.deitado .cinfo p{display:none}.deitado .cinfo{padding:1px 10px}
+.cel .cfoot{flex:none;overflow-x:auto;justify-content:safe center;padding:5px 8px 7px;scrollbar-width:none}.cel .cfoot .btn{flex:none;min-height:42px;padding:4px 13px;font-size:15px}
+.cel .fav{width:40px;height:38px}
+.cel .look{width:158px}.cel .look .doll{width:130px!important;height:130px!important}
+
+/* ---------- shopping ---------- */
+.cel .cenario{position:relative;width:100%;height:auto;aspect-ratio:16/9;flex:none}
+.empe .mall{display:flex;flex-direction:column;overflow-y:auto}.deitado .mall{display:grid;grid-template-columns:min(60cqw,calc(100cqh*16/9)) minmax(0,1fr);align-items:center}
+.cel .mallside{position:static;width:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:9px;padding:12px;border-left:0}.deitado .mallside{height:100%;overflow-y:auto}.cel .mallside>b,.cel .mallside>p{grid-column:1/-1;margin:0}.cel .mallside>button{min-height:52px;font-size:16px}
+.cel .extras{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px}.cel .extras .btn{border-radius:20px;padding:4px 8px;color:#5c1f6b;text-shadow:0 1px 0 #fff;background:linear-gradient(#fff,#f3e9f8 48%,#d9c6e6 52%,#f1e2fa);box-shadow:0 3px 0 #a78bb5,inset 0 1px 0 #fff}
+.cel .shead2{gap:8px;padding:5px 8px}.cel .shead2 p,.cel .shead2 .tags{display:none}.cel .shead2 h2{font-size:21px}.cel .shead2 .btn{white-space:nowrap}
+.empe .sbody{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:226px minmax(0,1fr)}.empe .sside{grid-column:2;grid-row:1}.empe .smid{grid-column:1/-1;grid-row:2}.deitado .sbody{grid-template-columns:180px minmax(0,1fr) 206px}
+.cel .store .sprov{min-height:0;padding:4px}.cel .store .sprov .doll{width:auto!important;height:calc(100% - 42px)!important;aspect-ratio:1;margin:0;min-height:0}.deitado .store .sprov .doll{height:240px!important;margin:0 -40px}
+.cel .sside{min-height:0;padding:7px 9px;gap:2px;font-size:15px}.cel .sside h3{margin:0}.cel .sside .btn{flex:none}.cel .clist .empty{padding:4px}.cel .clist>div{grid-template-columns:30px 1fr auto 32px}.cel .rm{width:32px;height:32px}
+.cel .sgrid{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:7px;padding:2px 8px 12px}.cel .prod .row{flex-wrap:nowrap}.cel .prod .btn{min-height:40px;padding:2px 9px;font-size:13px}.cel .smid .filters{padding:6px 8px}
+
+/* ---------- messenger: em pé, a lista e a conversa se alternam ---------- */
+.empe .app-messenger .wbody{grid-template-columns:minmax(0,1fr)}.empe .app-messenger .chat,.empe .conversando>.contacts{display:none}.empe .conversando>.chat{display:flex}.empe .voltar{display:block}.deitado .app-messenger .wbody{grid-template-columns:250px minmax(0,1fr)}
+.cel .contacts{border-right:0}.cel .contact{min-height:54px}.cel .bgopt{padding:9px}.cel .chead{gap:8px;padding:6px 8px}.cel .chead>.face,.cel .chead>.jface{width:46px!important;height:46px!important}.cel .chead b{font-size:17px}.cel .chead .btn{line-height:1.1}.deitado .chead small{display:none}
+.cel .log{margin:0 8px;padding:8px 10px}.cel .replies{padding:8px;max-height:46%;overflow-y:auto;flex:none}.cel .replies .reply{min-height:42px}.cel .emos button{padding:9px}.deitado .replies{flex-wrap:nowrap;overflow-x:auto}.deitado .replies>*{flex:none}
+
+/* ---------- quarto ---------- */
+.cel .bed{min-height:0}.empe .bed{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.deitado .bed{grid-template-columns:minmax(0,640px) minmax(230px,1fr)}
+.cel .vista{overflow-x:auto;overflow-y:hidden}.cel .room{width:640px}.cel .floor{background:repeating-linear-gradient(90deg,#0000 0 62px,#a8643a55 62px 64px),repeating-linear-gradient(#f2c49a 0 31px,#d99c6c 31px 32px)}.cel .gridl{background:repeating-linear-gradient(90deg,#fff6 0 1px,#0000 1px 32px),repeating-linear-gradient(#fff6 0 1px,#0000 1px 32px)}.cel .room .eu{left:266px;bottom:17px}.cel .room .eu .doll{width:167px!important;height:167px!important}
+.empe .rside{border-left:0;border-top:3px solid var(--pk2)}.empe .flist{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0 10px}.cel .rside .tabs button{min-height:38px}.cel .rside .note{margin:0;padding:4px 10px;font-size:14px}.cel .furn{font-size:14px}
+
+/* ---------- desafios, desfile e resultado ---------- */
+.cel .chapter{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:8px 10px}.cel .chgrid,.cel .stgrid,.cel .mggrid{padding:0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.deitado .chgrid,.deitado .mggrid{grid-template-columns:repeat(4,minmax(0,1fr))}.deitado .stgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cel .brief1 h2{font-size:25px}.cel .brief1 p{font-size:16px}.empe .binfo{grid-template-columns:minmax(0,1fr);gap:10px}.deitado .binfo{grid-template-columns:230px minmax(0,1fr);gap:14px;margin:4px 0}.cel .podium{flex-wrap:wrap;gap:6px}
+.cel .palco{--p:min(112cqw,calc(100cqh - 256px));left:50%;top:auto;bottom:80px;width:var(--p);height:var(--p);margin-left:calc(var(--p)/-2)}.cel .palco .doll{width:100%!important;height:100%!important}
+.cel .legenda{left:10px;bottom:12px;padding:5px 20px 5px 12px;max-width:62%}.cel .legenda b{font-size:25px}.cel .pular{right:10px;bottom:14px}
+.cel .detalhes{left:10px;right:10px;top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.cel .detalhe{width:auto;height:74px;padding:3px 8px 3px 4px;gap:5px;font-size:14px}.cel .detalhe canvas{max-width:62px;max-height:62px}
+.deitado .palco{--p:calc(100cqh - 10px);bottom:4px}.deitado .detalhes{left:auto;width:212px;grid-template-columns:1fr}.deitado .detalhe{height:62px}
+.empe .results{display:block;overflow-y:auto}.empe .rdoll{height:220px}.deitado .results{grid-template-columns:230px minmax(0,1fr)}.cel .rdoll .doll{width:220px!important;height:220px!important;margin:0}.deitado .rdoll .doll{width:300px!important;height:300px!important;margin:0 -40px}
+.cel .rmain{padding:10px 12px}.empe .rmain{overflow:visible}.cel .rtop{gap:12px}.cel .nota{width:88px;height:88px;border-width:4px}.cel .nota b{font-size:38px}.cel .rtop h2{font-size:28px}.empe .parts{grid-template-columns:1fr}.cel .part{grid-template-columns:150px 1fr 52px}.deitado .part{grid-template-columns:118px 1fr 50px;line-height:1.05}.empe .notes{columns:1}.cel .judge{grid-template-columns:50px minmax(0,1fr) auto;gap:8px;padding:4px 8px 4px 5px;font-size:15px}.cel .judge .jface{width:48px!important;height:48px!important}.cel .judge .jface img{height:28px!important}.cel .judge small{display:block;margin:0}.cel .jn{font-size:26px}
+
+/* ---------- perfil, conquistas e salão ---------- */
+.empe .space{display:block;overflow-y:auto;padding:10px}.empe .space aside{margin-bottom:12px;overflow:visible}.empe .space main{overflow:visible}.deitado .space{grid-template-columns:220px minmax(0,1fr);padding:8px}.cel .space main .scroll{padding:10px 12px}.cel .pfoto{width:160px;height:160px}.cel .pfoto .doll{width:170px!important;height:170px!important}.empe .post .pfoto{width:118px;height:150px}.empe .comus{grid-template-columns:1fr}.cel .comu{grid-template-columns:54px 1fr}.cel .comu>.px{justify-self:center}.cel .space aside h3{margin-top:12px}.empe .amgs{grid-template-columns:repeat(5,1fr)}
+.empe .medals{grid-template-columns:repeat(3,1fr);gap:8px}.cel .holo{width:70px;height:70px}.cel .holo img{height:36px!important}.cel .medal{font-size:14px;padding:8px 4px}
+.empe .salon{grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr)}.deitado .salon{grid-template-columns:36% minmax(0,1fr)}.cel .salonv .scene{left:0}.cel .salond{left:50%;top:2px;transform:translateX(-50%)}.cel .salond .doll{width:600px!important;height:600px!important}.cel .salonp{padding:8px 12px}.cel .salonp>.row>.btn{margin-top:10px}.empe .salonp{border-left:0;border-top:3px solid var(--pk2)}
+
+/* ---------- álbum e revista ---------- */
+.cel .diary{padding:12px;gap:14px}.empe .studio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.deitado .studio{grid-template-columns:auto minmax(0,1fr)}.cel .pview{--v:min(80cqw,44cqh);width:var(--v);height:var(--v);margin:12px}.deitado .pview{--v:calc(100cqh - 78px)}.cel .pview canvas{width:100%;height:100%}.cel .sopts{padding:8px 12px}
+.empe .magz{display:grid;grid-template:"s s" minmax(0,1fr) "a p" 56px/1fr 1fr;gap:0 10px;padding:8px 8px 0}.empe .spread{grid-area:s;display:block;width:auto;height:100%;overflow-y:auto}.empe .pgb{width:100%;height:44px}.empe .pgb::after,.empe .pgb.nx::after{left:50%;top:50%;margin:-10px 0 0 -5px}
+.deitado .spread{flex:1;width:auto;height:100%}.deitado .magz{gap:4px;padding:0 4px}
+.cel .mp{padding:14px}.cel .mp .btn+h2,.cel .mp .btn+h3{margin-top:18px}.empe .mp{overflow:visible;border:0;border-bottom:6px double var(--pk3);box-shadow:none}.cel .mp.cap{overflow-y:auto}.cel .mp.cap h1{font-size:42px}.cel .capdoll{position:static}.cel .capdoll .doll{width:270px!important;height:270px!important}.cel .rank span{width:62%}.cel .capae{grid-template-columns:1fr;justify-items:center}.cel .mp>.row .doll{width:130px!important;height:130px!important}.cel .mline{grid-template-columns:54px minmax(0,1fr) 92px}
+
+/* ---------- minijogos ---------- */
+.cel .mgintro{padding:12px}.cel .mgintro h2{font-size:30px}.cel .mgintro p{font-size:16px}.cel .mgcard{min-height:150px;padding:10px 8px}.cel .mgcard b{font-size:19px;line-height:1.1}.cel .mgcard.largo{min-height:0;padding:6px 12px}.cel .mgcard>canvas{max-width:110px}
+.cel .mgtop{gap:6px 10px;padding:4px 8px}.deitado .mgtop{padding:2px 8px}.cel .hud{gap:6px}.cel .hud span{font-size:21px;padding:2px 9px}.empe .mgtop{flex-wrap:wrap}.empe .mgtop>b{flex:1}.empe .hud{order:3;flex:1 0 100%}
+.cel .mgarea{container:area/size}.cel .gpalco{width:100%;height:100%}.cel .gtela{border-width:2px}
+.cel .gpre{width:100%;padding:0 10px;gap:12px}.cel .gpre h3{font-size:24px;margin:0}.cel .gcarro{padding:12px}.cel .gcarro canvas{width:138px!important}.deitado .gcarro canvas{width:150px!important}
+.cel .gbtn{width:78px;height:72px}.cel .gbtn i{width:26px;height:26px;margin:-13px}
+/* corrida */
+.empe .j-corrida .gtela{width:calc(100cqw - 8px)!important;height:auto!important}.empe .j-corrida .gpalco{justify-content:center;gap:28px}.empe .j-corrida .gctrl{position:static;width:100%;padding:0 12px;gap:10px}.empe .j-corrida .gbtn{height:92px;width:88px}
+.deitado .j-corrida .gtela{height:calc(100cqh - 6px)!important;width:auto!important;max-width:100cqw}
+/* dança */
+.empe .gfaixa{width:100%;padding:10px 14px;grid-template-columns:62px 1fr;justify-items:start;text-align:left}.empe .gfaixa .cd{width:58px;height:58px;grid-row:1/3}.deitado .gfaixa{width:210px;padding:10px}.deitado .gfaixa .cd{width:74px;height:74px}
+.cel .ddoll{inset:0}.cel .dpista .doll{position:absolute;left:50%;top:0;width:auto!important;height:100%!important;aspect-ratio:1;transform:translateX(-50%)}.cel .dpista{border-width:3px}.cel .dbt{grid-template-columns:repeat(4,1fr);gap:8px}.cel .dbt .gbtn{width:100%}
+.empe .j-danca .gpalco.lado{flex-direction:column;gap:8px;padding:4px 6px 10px}.empe .j-danca .gtela{--l:min(82cqw,calc((100cqh - 310px)*.74));width:var(--l)!important;height:auto!important}.empe .dpista{width:100%;height:auto;flex:1;min-height:0}.empe .dbt{width:min(94cqw,380px)}.empe .dbt .gbtn{height:82px}
+.deitado .j-danca .gpalco.lado{gap:12px;padding:4px 10px}.deitado .j-danca .gtela{height:calc(100cqh - 10px)!important;width:auto!important}.deitado .dpista{width:25cqw;height:calc(100cqh - 10px)}.deitado .dbt{flex:1}.deitado .dbt .gbtn{height:46cqh}
+/* lanchonete */
+.cel .lanche{width:calc(100cqw - 6px);height:calc(100cqh - 6px);border-width:2px}.cel .lfila{padding:4px;gap:2px}.cel .lcli{width:100%;gap:4px}.cel .lcli .face,.cel .lcli .jface{width:72px!important;height:72px!important}.cel .lpedido{flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;margin-bottom:6px;border-width:2px;border-radius:12px}.cel .lpedido canvas{width:36px!important;height:36px!important}.cel .lcli .lbar{width:80%}.cel .lband>b,.cel .lband>small{display:none}.cel .lslot{width:54px;height:50px}.cel .lbalcao{padding:5px}.empe .lmaqs{grid-template-columns:repeat(3,1fr)}.cel .lmaqs{gap:6px;padding:6px}.cel .lmaq{padding:4px}.cel .lmaq .lbar{width:88%}.cel .lmaq b{font-size:14px}
+.deitado .lplaca{display:none}.deitado .lcli .face,.deitado .lcli .jface{width:54px!important;height:54px!important}.deitado .lpedido canvas{width:30px!important;height:30px!important}.deitado .lpedido{flex-wrap:nowrap}.deitado .lmaq>canvas{width:38px!important;height:38px!important}.deitado .lslot{height:42px}
+/* bolhas, cobrinha e campo minado */
+.cel .gdica{padding:8px 12px;font-size:14px;border-width:3px}.cel .gdica p{margin:0 0 4px}.empe .gpalco.lado{flex-direction:column;gap:10px}.empe .gdica{width:calc(100cqw - 16px)}.deitado .gdica{width:220px}
+.empe .j-bolhas .gdica{order:2}.empe .j-bolhas .gdica b{display:none}.empe .j-bolhas .gtela{--l:min(calc(100cqw - 12px),calc((100cqh - 104px)*.888));width:var(--l)!important;height:auto!important}.deitado .j-bolhas .gtela{height:calc(100cqh - 8px)!important;width:auto!important}
+.cel .ctela .gtela{width:100%!important;height:auto!important}.empe .celular{width:calc(100cqw - 12px);padding:12px 12px 18px;gap:10px;border-radius:34px 34px 50px 50px}.empe .ctela{width:100%;padding:7px}.empe .celular .gctrl{grid-template-columns:repeat(3,96px);gap:7px}.empe .celular .gbtn{width:96px;height:64px}
+.deitado .celular{width:auto;padding:8px 26px;border-radius:44px;grid-template-columns:auto auto;align-items:center;gap:0 22px}.deitado .cauto,.deitado .celular>b{display:none}.deitado .ctela{padding:6px;width:min(calc((100cqh - 54px)*1.538),calc(100cqw - 340px))}.deitado .celular .gctrl{grid-template-columns:repeat(3,74px);gap:6px}.deitado .celular .gbtn{width:74px;height:66px}
+.cel .mcasa{width:auto;height:auto;aspect-ratio:1;font-size:21px;border-radius:7px;min-width:0}.cel .mcasa img{height:22px!important}
+/* em pé, o tabuleiro 12x9 vira 9x12: a ordem por colunas mantém as mesmas vizinhas e as casas ficam maiores */
+.empe .mcampo{--l:min(calc(100cqw - 12px),calc((100cqh - 128px)*.757));width:var(--l);padding:7px;gap:3px;border-width:3px;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(12,1fr);grid-auto-flow:column}.empe .j-campo .gdica{display:grid;justify-items:center;text-align:center;gap:4px}.empe .j-campo .mrosto,.empe .j-campo .gdica p:last-of-type,.empe .j-campo .gdica p:first-of-type{display:none}
+.cel .gdica{flex:none}.deitado .mcampo{grid-template-columns:repeat(12,min(calc((100cqh - 34px)/9),calc((100cqw - 320px)/12)));padding:4px;gap:2px;border-width:3px}

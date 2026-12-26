@@ -22,10 +22,11 @@ export function dressUp(root, o) {
   function card(i) {
     const fav = h('button.fav', { type: 'button', 'aria-label': 'Favoritar ' + i.nome, onclick: e => { e.stopPropagation(); const k = G.s.fav.indexOf(i.id); k < 0 ? G.s.fav.push(i.id) : G.s.fav.splice(k, 1); G.change('fav'); marks(); } });
     const c = h('div.card.r-' + i.raridade, { role: 'button', tabIndex: 0, 'aria-label': i.nome, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); commit(toggle(outfit, i.id), i.slot); } }, onmouseenter: () => showInfo(i), onfocus: () => showInfo(i) }, thumb(i, 78), h('span.cn', i.nome), h('span.cp', coin(i.preco)), fav);
+    let g = null; c.addEventListener('touchmove', e => { if (g && e.cancelable) e.preventDefault(); }, { passive: false }); // com o dedo, puxar para o lado leva a peça; para cima ou para baixo, rola a lista
     c.addEventListener('pointerdown', e => {
-      if (e.target === fav || e.button) return; const [x0, y0] = stageXY(e); let g = null; c.setPointerCapture(e.pointerId);
-      const mv = v => { const [x, y] = stageXY(v); if (!g && Math.hypot(x - x0, y - y0) > 8) { g = thumb(i, 130); g.classList.add('ghost'); stage().append(g); hold.classList.add('drop'); } if (g) { g.style.left = x - 65 + 'px'; g.style.top = y - 65 + 'px'; } };
-      const end = v => { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', end); c.removeEventListener('pointercancel', end); hold.classList.remove('drop'); if (g) { g.remove(); const r = hold.getBoundingClientRect(); if (v.type === 'pointerup' && v.clientX > r.left && v.clientX < r.right && v.clientY > r.top && v.clientY < r.bottom) commit(equip(outfit, i.id), i.slot); } else if (v.type === 'pointerup') commit(toggle(outfit, i.id), i.slot); };
+      if (e.target === fav || e.button) return; const [x0, y0] = stageXY(e); let rola = false; g = null; c.setPointerCapture(e.pointerId);
+      const mv = v => { const [x, y] = stageXY(v); if (!g && !rola && Math.hypot(x - x0, y - y0) > 8) { if (e.pointerType === 'touch' && Math.abs(y - y0) >= Math.abs(x - x0)) { rola = true; return; } g = thumb(i, 130); g.classList.add('ghost'); stage().append(g); hold.classList.add('drop'); } if (g) { g.style.left = x - 65 + 'px'; g.style.top = y - 65 + 'px'; } };
+      const end = v => { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', end); c.removeEventListener('pointercancel', end); hold.classList.remove('drop'); if (g) { g.remove(); g = null; const r = hold.getBoundingClientRect(); if (v.type === 'pointerup' && v.clientX > r.left && v.clientX < r.right && v.clientY > r.top && v.clientY < r.bottom) commit(equip(outfit, i.id), i.slot); } else if (v.type === 'pointerup' && !rola) commit(toggle(outfit, i.id), i.slot); };
       c.addEventListener('pointermove', mv); c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
     }); return c;
   }

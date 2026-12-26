@@ -14,7 +14,7 @@ export const GAMES = [
 ];
 export function playGame(root, g, back) {
   let kill; const intro = () => clear(root, h('div.mgintro', { style: { '--c': g.cor } }, g.arte(), h('h2', g.nome), h('p', g.como), h('div.row.center', btn('Voltar', sair), btn('Jogar!', start, 'pink big'))));
-  const sair = () => { kill?.(); kill = null; back(); }, start = () => { kill?.(); const hud = h('div.hud'), area = h('div.mgarea'); clear(root, h('div.mg', { style: { '--c': g.cor } }, h('div.mgtop', h('b', g.nome), hud, btn('Reiniciar', start, 'small'), btn('Sair', sair, 'small')), area)); 
+  const sair = () => { kill?.(); kill = null; back(); }, start = () => { kill?.(); const hud = h('div.hud'), area = h('div.mgarea'); clear(root, h('div.mg.j-' + g.id, { style: { '--c': g.cor } }, h('div.mgtop', h('b', g.nome), hud, btn('Reiniciar', start, 'small'), btn('Sair', sair, 'small')), area)); 
     // Corrida e dança iniciam a música após a seleção do carro ou da faixa.
     const automatica = !['corrida', 'danca'].includes(g.id);
     if (automatica) audio.trilhaDoJogo(g.id);
